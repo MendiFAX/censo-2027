@@ -135,15 +135,8 @@ function bind(selector,fn){main.querySelector(selector).onclick=fn}
 function render(){
  busy=false;
  scrollTo(0,0);
- if(preview && pos>=0 && !done){
-   const reset=document.createElement('button');
-   reset.className='back';reset.textContent='Prueba · Reiniciar';
-   reset.onclick=()=>{if(!busy){answers=[];go(-1)}};
-   queueMicrotask(()=>main.append(reset));
- }
  if(done){
- main.innerHTML=art+'<section><h1>¡Feliz <em>2027!</em></h1><p>'+(endpoint?'Tu respuesta ya quedó registrada.':'Terminaste la prueba. No se envió ninguna respuesta.')+'</p><p>Ahora sí, a celebrar.</p>'+(endpoint?'':'<button class="primary">Probar otra vez</button>')+'</section>';
- if(!endpoint)bind('.primary',()=>{done=false;go(-1)});
+ main.innerHTML=art+'<section><h1>¡Feliz <em>2027!</em></h1><p>Tu respuesta ya quedó registrada.</p><p>Ahora sí, a celebrar.</p></section>';
  return
  }
  if(pos<0){
@@ -153,12 +146,12 @@ function render(){
  <p>La encuesta es <strong>anónima</strong>, así que respondan sin miedo a perder la herencia, una amistad o la próxima invitación a comer.</p>
  <p>No vale responder «depende» ni marcar ambas alternativas.</p>
  <p>Al final conoceremos las estadísticas de este distinguido grupo humano.</p></div>
- <button class="primary">Empezar el censo　→</button>${endpoint?'':'<small>Vista previa · Sin envío de datos</small>'}`;
+ <button class="primary">Empezar el censo　→</button>`;
  bind('.primary',()=>go(0));return
  }
  const back='<button class="back">←　Volver</button>';
  if(pos===47){
- main.innerHTML='<section>'+art+'<h2>¿Todo listo?</h2><p>45 de 45. Ya puedes enviar tus respuestas.</p><button class="primary">Enviar respuestas　→</button><p role="status">'+(endpoint?'':'En esta prueba se simula el envío.')+'</p>'+back+'</section>';
+ main.innerHTML='<section>'+art+'<h2>¿Todo listo?</h2><p>45 de 45. Ya puedes enviar tus respuestas.</p><button class="primary">Enviar respuestas　→</button><p role="status"></p>'+back+'</section>';
  bind('.primary',submit)
  }else{
  const [icon,title,...options]=questions[pos],data=pos<2,num=data?pos+1:pos-1,total=data?2:45;
@@ -180,6 +173,7 @@ async function submit(){
  busy=true;
  const b=main.querySelector('.primary');b.disabled=true;b.textContent='Enviando…';
  try{
+ if(preview)await new Promise(resolve=>setTimeout(resolve,900));
  if(endpoint){
  if(!id)throw Error();
  const response=await fetch(endpoint,{method:'POST',body:JSON.stringify({id,answers}),credentials:'omit',signal:AbortSignal.timeout(20000)});
