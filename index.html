@@ -153,7 +153,7 @@ function render(){
  <p>La encuesta es <strong>anónima</strong>, así que respondan sin miedo a perder la herencia, una amistad o la próxima invitación a comer.</p>
  <p>No vale responder «depende» ni marcar ambas alternativas.</p>
  <p>Al final conoceremos las estadísticas de este distinguido grupo humano.</p></div>
- <button class="primary">Empezar el censo　→</button><small>${endpoint?'Una respuesta por navegador':'Vista previa · Sin envío de datos'}</small>`;
+ <button class="primary">Empezar el censo　→</button>${endpoint?'':'<small>Vista previa · Sin envío de datos</small>'}`;
  bind('.primary',()=>go(0));return
  }
  const back='<button class="back">←　Volver</button>';
