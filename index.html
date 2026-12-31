@@ -187,6 +187,7 @@ async function submit(){
  main.querySelector('[role=status]').textContent=id?'No pudimos confirmar el envío. Revisa tu conexión y vuelve a intentar.':'Activa el almacenamiento del navegador y recarga la página.'
  }
 }
-render()
+if(done) render();
+else location.replace('https://censo2027.github.io/' + (preview ? '?prueba' : ''));
 </script>
 </html>
