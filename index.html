@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es-CL">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1c1035">
+<title>El censo menos serio del 2027</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff7e3;background:radial-gradient(ellipse at 50% 0%,#42205c,transparent 65%),#180e2d;font:16px/1.43 system-ui,sans-serif;min-height:100vh;min-height:100svh}
+main{width:min(100%,490px);text-align:center;margin:auto;padding:22px 24px 30px;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+svg{display:block;width:min(100%,355px);height:auto;margin:auto auto 0;flex:none}
+h1,h2{font: bold clamp(39px,10.8vw,54px)/.99 Georgia,serif;letter-spacing:-.05em;text-wrap:balance;margin:0 0 22px}
+em{color:#ffce70}
+p{margin:0 0 12px;color:#eee4f5;text-wrap:pretty}
+.intro{font-size:clamp(15px,3.9vw,17px);text-align:left;margin:0 auto 9px}
+button{font:inherit;font-weight:650;cursor:pointer;touch-action:manipulation;color:inherit;width:100%;border:none;background:none;padding:14px;border-radius:18px;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.primary{background:#ffcf73;color:#271335;font-size:18px;box-shadow:0 4px 0 #d88b42;margin:4px 0 12px}
+.primary:active{transform:translateY(3px);box-shadow:none}
+small{color:#cdbedb;font-size:13px;display:block;margin:8px auto auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:#ffcf73}
+footer{justify-content:center;color:#dab8ed}
+.track{margin:13px 0 10px;background:#ffffff26;border-radius:8px;overflow:hidden;height:6px}
+.track div{height:100%;background:#ffce70;border-radius:8px}
+section{margin:auto 0;padding:20px 0;animation:appear .22s ease-out}
+@keyframes appear{from{opacity:.3;transform:translateY(6px)}}
+.icon{font-size:65px;line-height:1.4;margin-bottom:14px}
+h2{font-size:clamp(33px,9vw,44px);line-height:1.06;margin-bottom:30px}
+.option{display:flex;align-items:center;gap:14px;text-align:left;background:#fff7e6;color:#251538;font-size:17px;line-height:1.25;margin:12px 0;min-height:68px;border:2px solid transparent}
+.option b{display:grid;place-items:center;width:35px;height:35px;flex:none;border-radius:50%;background:#e5ceff;font-size:15px}
+.option:nth-of-type(even) b{background:#ffc9bc}
+.option.on,.option:active{background:#ffcf73;transform:scale(.985)}
+.back{color:#d7c7e6;font-size:14px;font-weight:500;width:auto;min-width:120px}
+@media(hover:hover){.option:hover{border-color:#ffb04a}.primary:hover{background:#ffdd97}}
+@media(max-height:720px){main{padding:14px 20px}svg{width:235px}.option{min-height:54px;margin:9px 0;padding:9px 12px}.icon{font-size:46px}section{padding:6px 0}h2{margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){section{animation:none}}
+</style>
+<main aria-live="polite"></main>
+<template id="toast">
+<svg viewBox="0 0 360 145" aria-hidden="true">
+<defs>
+<g id="glass" stroke="#fff3d6" stroke-width="3.1" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M-30 0H30Q27 48 0 47Q-27 47 -30 0Z" fill="#ffebfa22"/>
+<path d="M-25 13Q-11 17 24 10Q20 42 0 42Q-20 42 -25 13" fill="#ffbc50" stroke="none"/>
+<path d="M0 47V84L-18 89H18L0 84M-21 7l2 13"/>
+<path d="M-6 28h.1M8 23h.1M3 34h.1"/>
+</g>
+<g id="star"><path fill="#ffda80" d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13"/></g>
+<g id="burst" stroke="currentColor" stroke-width="2.7" stroke-linecap="round">
+<path id="ray" d="M0 -10V-32M5 -8L12 -20M9 -5L33 -19"/>
+<use href="#ray" transform="rotate(90)"/><use href="#ray" transform="rotate(180)"/><use href="#ray" transform="rotate(270)"/>
+</g>
+</defs>
+<use href="#burst" x="63" y="61" color="#ff947f"/>
+<use href="#burst" transform="translate(297 52) scale(.85)" color="#c698ff"/>
+<use href="#glass" transform="translate(151 30) rotate(23)"/>
+<use href="#glass" transform="translate(209 30) rotate(-23)"/>
+<use href="#star" x="180" y="15"/><use href="#star" x="108" y="25"/><use href="#star" x="252" y="96"/><use href="#star" x="336" y="87"/><use href="#star" x="28" y="107"/>
+<path d="M63 123q13 -24 29 -13t-1 8q-12 -5 19 -32M242 23q-8 18 7 15t-3 -11" fill="none" stroke="#d0a2ff" stroke-width="4"/>
+<path d="M15 31l-6 -8M313 115l-6 -9M267 70l-8 5M111 48l3 9M342 22l5 -7" stroke="#ffce70" stroke-width="5"/>
+<path d="M280 121l8 -10M171 102l5 8M230 11l4 -8M45 10l7 6" stroke="#ff9182" stroke-width="5"/>
+</svg>
+</template>
+<script>
+const receiver='';
+const preview=new URLSearchParams(location.search).has('prueba') || !receiver;
+const endpoint=preview?'':receiver;
+const rows=`✨|Género|Femenino|Masculino
+🎂|Edad|Niño|Adolescente|Adulto hace poco|Adulto hace rato|Canoso
+🍕|Pizza con piña|Una delicia|Un crimen culinario
+🍞|Pan de Pascua con fruta confitada|Lo mejor del pan|Las saco todas
+🍕|Bordes de la pizza|Me los como todos|Los dejo
+🥤|Bebida sin gas|Igual me la tomo|Directo al lavaplatos
+🍫|Chocolate blanco|Una maravilla|Eso no es chocolate
+🛋️|Pasar todo el 1 de enero en pijama|Panorama perfecto|Imposible
+🧦|Dormir con calcetines|Siempre|Ni en invierno
+🛬|Aplaudir al aterrizar un avión|¡Bravo, piloto!|Qué vergüenza
+⏰|Alarmas para despertar|Con una basta|Mínimo cinco
+📺|Dormir con la televisión encendida|Me ayuda a dormir|Silencio absoluto
+🛏️|Comer en la cama|Un placer|Ni una miga
+👕|Ropa nueva sin lavar|Me la pongo altiro|Directo a la lavadora
+📱|Celulares en la mesa|Cada uno hace lo suyo|¡Guarden los celulares!
+🚪|Visitas sin avisar|Siempre bienvenidas|Avísame antes
+🎲|Dejar ganar a los niños|Que sean felices|Que aprendan a perder
+🎂|Cumpleaños sin torta|Da lo mismo|No es cumpleaños
+🎬|Películas dobladas|En español, por favor|Idioma original siempre
+🎤|Karaoke en una fiesta|Pásame el micrófono|Ni aunque me paguen
+🎆|¿Navidad o Año Nuevo?|Equipo Navidad|Equipo Año Nuevo
+🍽️|Recalentar la comida de Año Nuevo el 1 de enero|Mejor que la comida original|Prefiero comida nueva
+🌎|¿Quién es peor?|Xi Jinping 🇨🇳|Donald Trump 🇺🇸
+🏛️|¿Qué forma de gobierno prefieres?|República|Monarquía constitucional
+⌛|¿Qué momento histórico te gustaría presenciar?|Caída del Muro de Berlín|Llegada del hombre a la Luna
+🏺|¿Qué civilización te interesa más?|Imperio romano|Antiguo Egipto
+💔|Amistad con los ex|Perfectamente posible|Capítulo cerrado
+💸|Préstamos de dinero entre amigos|Para eso están los amigos|Negocios y amistad no se mezclan
+🫂|Abrazos al saludar|Siempre|Con un hola basta
+📅|Que se olviden de tu cumpleaños|Imperdonable|A cualquiera le pasa
+🎙️|Audios de cinco minutos|Los escucho completos|Que me mande un resumen
+🏡|Vecinos conversadores|Qué agradable|Me escondo para no saludarlos
+🪩|Invitados que nunca se van|Que siga la fiesta|Empiezo a ordenar
+💌|Invitaciones a última hora|Me sumo feliz|Soy el plan B
+🎸|¿Qué música prefieres?|Reguetón|Rock
+🎫|Concierto ideal|Primera fila de pie|Sentadito y cómodo
+🚗|Música a todo volumen en el auto|Que tiemblen los vidrios|Que se pueda conversar
+🎧|Tu canción favorita en repetición|Hasta aburrirme|Una vez es suficiente
+🤭|Reírse en un momento serio|Me aguanto como puedo|Me da más risa todavía
+🍟|Papas fritas del plato ajeno|Las papas son de todos|¡Pídete las tuyas!
+💤|Ronquidos del compañero de pieza|Lo despierto|Me cambio de pieza
+🙃|Tropezarse en público|Me río de mí mismo|Miro el suelo como si fuera su culpa
+☕|Que te regalen una taza|Nunca sobran las tazas|¡Otra taza más!
+📸|Fotos de comida antes de comer|Primero la foto|Primero el tenedor
+🦟|Un mosquito en la habitación|No duermo hasta encontrarlo|Me tapo entero y sobrevivo
+🧳|Viajar con alguien que fotografía todo|Tendremos lindos recuerdos|¡Avanza de una vez!
+✈️|¿Qué compañero de viaje no soportas?|El que reclama por todo|El que se demora para todo`.split('\n').map(s=>s.split('|'));
+const order=[18,2,37,9,24,13,44,5,27,34,8,1,29,16,39,22,6,32,42,15,35,4,25,40,19,11,30,23,7,38,17,45,12,21,31,3,36,28,10,41,26,33,14,43,20];
+const questions=[rows[0],rows[1],...order.map(n=>rows[n+1])];
+const main=document.querySelector('main'),art=document.querySelector('#toast').innerHTML;
+const key='censo27-'+(endpoint?'live-v1':'demo');
+let pos=-1,answers=[],busy=false,done=false,id;
+try{
+ if(endpoint){
+ id=localStorage.getItem(key);
+ if(!id){id=crypto.randomUUID();localStorage.setItem(key,id)}
+ done=localStorage.getItem(key+'done')==='1';
+ }
+ const draft=JSON.parse(sessionStorage.getItem(key));
+ if(draft&&!done){answers=draft.answers;pos=draft.pos}
+}catch{}
+function go(n){
+ pos=n;
+ try{sessionStorage.setItem(key,JSON.stringify({pos,answers}))}catch{}
+ render();
+}
+function bind(selector,fn){main.querySelector(selector).onclick=fn}
+function render(){
+ busy=false;
+ scrollTo(0,0);
+ if(preview && pos>=0 && !done){
+   const reset=document.createElement('button');
+   reset.className='back';reset.textContent='Prueba · Reiniciar';
+   reset.onclick=()=>{if(!busy){answers=[];go(-1)}};
+   queueMicrotask(()=>main.append(reset));
+ }
+ if(done){
+ main.innerHTML=art+'<section><h1>¡Feliz <em>2027!</em></h1><p>'+(endpoint?'Tu respuesta ya quedó registrada.':'Terminaste la prueba. No se envió ninguna respuesta.')+'</p><p>Ahora sí, a celebrar.</p>'+(endpoint?'':'<button class="primary">Probar otra vez</button>')+'</section>';
+ if(!endpoint)bind('.primary',()=>{done=false;go(-1)});
+ return
+ }
+ if(pos<0){
+ main.innerHTML=art+`<h1>El censo menos<br>serio del <em>2027</em></h1>
+ <div class="intro"><p>Esta noche, además de comer, celebrar y hacer promesas que probablemente no cumpliremos, realizaremos un pequeño estudio sociológico de los personajes aquí reunidos.</p>
+ <p>Son <strong>45 preguntas</strong> de dudosa importancia, pero con gran potencial para generar polémica.</p>
+ <p>La encuesta es <strong>anónima</strong>, así que respondan sin miedo a perder la herencia, una amistad o la próxima invitación a comer.</p>
+ <p>No vale responder «depende» ni marcar ambas alternativas.</p>
+ <p>Al final conoceremos las estadísticas de este distinguido grupo humano.</p></div>
+ <button class="primary">Empezar el censo　→</button><small>${endpoint?'Una respuesta por navegador':'Vista previa · Sin envío de datos'}</small>`;
+ bind('.primary',()=>go(0));return
+ }
+ const back='<button class="back">←　Volver</button>';
+ if(pos===47){
+ main.innerHTML='<section>'+art+'<h2>¿Todo listo?</h2><p>45 de 45. Ya puedes enviar tus respuestas.</p><button class="primary">Enviar respuestas　→</button><p role="status">'+(endpoint?'':'En esta prueba se simula el envío.')+'</p>'+back+'</section>';
+ bind('.primary',submit)
+ }else{
+ const [icon,title,...options]=questions[pos],data=pos<2,num=data?pos+1:pos-1,total=data?2:45;
+ main.innerHTML=`<header><span>${data?'Datos del participante':'Pregunta'}</span><span>${num} de ${total}</span></header>
+ <div class="track"><div style="width:${100*num/total}%"></div></div>
+ <section><div class="icon" aria-hidden="true">${icon}</div><h2>${title}</h2>
+ ${options.map((o,i)=>`<button class="option ${answers[pos]===i?'on':''}" aria-pressed="${answers[pos]===i}"><b>${String.fromCharCode(65+i)}</b>${o}</button>`).join('')}
+ ${back}</section><footer>✦　Censo 2027　✦</footer>`;
+ main.querySelectorAll('.option').forEach((b,i)=>b.onclick=()=>{
+ if(busy||done)return;busy=true;
+ main.querySelectorAll('.option').forEach(el=>el.classList.toggle('on',el===b));
+ answers[pos]=i;setTimeout(()=>go(pos+1),240)
+ })
+ }
+ bind('.back',()=>{if(!busy)go(pos-1)})
+}
+async function submit(){
+ if(busy||done)return;
+ busy=true;
+ const b=main.querySelector('.primary');b.disabled=true;b.textContent='Enviando…';
+ try{
+ if(endpoint){
+ if(!id)throw Error();
+ const response=await fetch(endpoint,{method:'POST',body:JSON.stringify({id,answers}),credentials:'omit',signal:AbortSignal.timeout(20000)});
+ if(!response.ok||!(await response.json()).ok)throw Error();
+ }
+ done=true;answers=[];
+ try{sessionStorage.removeItem(key);if(endpoint)localStorage.setItem(key+'done','1')}catch{}
+ render()
+ }catch{
+ busy=false;b.disabled=false;b.textContent='Reintentar';
+ main.querySelector('[role=status]').textContent=id?'No pudimos confirmar el envío. Revisa tu conexión y vuelve a intentar.':'Activa el almacenamiento del navegador y recarga la página.'
+ }
+}
+render()
+</script>
+</html>
