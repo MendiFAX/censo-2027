@@ -121,7 +121,7 @@ try{
  if(endpoint){
  id=localStorage.getItem(key);
  if(!id){id=crypto.randomUUID();localStorage.setItem(key,id)}
- done=localStorage.getItem(key+'done')==='1';
+ done=localStorage.getItem(key+'done')==='2027';
  }
  const draft=JSON.parse(sessionStorage.getItem(key));
  if(draft&&!done){answers=draft.answers;pos=draft.pos}
@@ -186,7 +186,7 @@ async function submit(){
  if(!response.ok||!(await response.json()).ok)throw Error();
  }
  done=true;answers=[];
- try{sessionStorage.removeItem(key);if(endpoint)localStorage.setItem(key+'done','1')}catch{}
+ try{sessionStorage.removeItem(key);if(endpoint)localStorage.setItem(key+'done','2027')}catch{}
  render()
  }catch{
  busy=false;b.disabled=false;b.textContent='Reintentar';
